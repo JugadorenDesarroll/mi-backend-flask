@@ -10,6 +10,7 @@ def conectar_db():
         user=os.environ["DB_USER"],
         password=os.environ["DB_PASSWORD"],
         database=os.environ["DB_NAME"]
+        port=int(os.environ["DB_PORT"])
     )
 
 @app.route('/insertar', methods=['POST'])
@@ -29,4 +30,5 @@ def insertar_nombre():
     return "Persona insertada correctamente en la base de datos."
 
 # NO app.run()
+
 # Render usa gunicorn
