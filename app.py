@@ -13,6 +13,10 @@ def conectar_db():
         port=int(os.environ["DB_PORT"])
     )
 
+@app.route('/')
+def inicio():
+    return "Backend funcionando correctamente!"
+
 @app.route('/insertar', methods=['POST'])
 def insertar_nombre():
     nombre = request.form['nombre']
@@ -32,4 +36,5 @@ def insertar_nombre():
 # NO app.run()
 
 # Render usa gunicorn
+
 
